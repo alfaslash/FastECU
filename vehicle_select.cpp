@@ -78,8 +78,9 @@ VehicleSelect::VehicleSelect(FileActions::ConfigValuesStructure *configValues, Q
     if (!car_make_changed_saved)
     {
         qDebug() << "Car make changed to first item, no make selected previously";
-        QTreeWidgetItem *item = ui->car_model_tree_widget->topLevelItem(0);
-        ui->car_model_tree_widget->setCurrentItem(item);
+        QTreeWidgetItem *item = ui->car_make_tree_widget->topLevelItem(0);
+        if (item)
+            ui->car_make_tree_widget->setCurrentItem(item);
     }
 
     connect(ui->car_make_tree_widget, &QTreeWidget::itemSelectionChanged, this, &VehicleSelect::car_make_treewidget_item_selected);

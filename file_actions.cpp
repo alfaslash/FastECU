@@ -2936,6 +2936,28 @@ FileActions::EcuCalDefStructure *FileActions::checksum_correction_for_protocol(
             else
                 chksumModuleAvailable = false;
         }
+        else if (make == "Mitsubishi")
+        {
+            emit LOG_D("ROM memory model is " + ecuCalDef->RomInfo[MemModel], true, true);
+            emit LOG_D("Checksum module: " + flashMethod, true, true);
+
+            if (fullRomSize != flashdevices[mcu_type_index].romsize)
+            {
+                QMessageBox::information(this, tr("Checksum module"), "Bad ROM size! Make sure that you have selected correct flash method!");
+                return nullptr;
+            }
+            if (flashMethod.startsWith("mitsu_ecu_4wd_mh8104_can"))
+            {
+                chksumModuleAvailable = true;
+                bool checksum_ok = false;
+                QByteArray corrected = ChecksumEcuMitsuMH81044wd::calculate_checksum(ecuCalDef->FullRomData, &checksum_ok);
+                if (!checksum_ok)
+                    return nullptr;
+                ecuCalDef->FullRomData = corrected;
+            }
+            else
+                chksumModuleAvailable = false;
+        }
     }
     if (!chksumModuleAvailable && policy != "no")
     {

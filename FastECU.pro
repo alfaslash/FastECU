@@ -143,6 +143,7 @@ SOURCES += \
     modules/checksum/checksum_ecu_subaru_hitachi_sh7058.cpp \
     modules/checksum/checksum_ecu_subaru_hitachi_sh72543r.cpp \
     modules/checksum/checksum_ecu_subaru_hitachi_rh850.cpp \
+    modules/checksum/checksum_ecu_mitsu_mh8104_4wd.cpp \
     modules/checksum/checksum_tcu_mitsu_mh8104_can.cpp \
     modules/checksum/checksum_tcu_subaru_denso_sh7054.cpp \
     modules/checksum/checksum_tcu_subaru_denso_sh7055.cpp \
@@ -243,6 +244,8 @@ HEADERS += \
     modules/checksum/checksum_ecu_subaru_hitachi_sh7058.h \
     modules/checksum/checksum_ecu_subaru_hitachi_sh72543r.h \
     modules/checksum/checksum_ecu_subaru_hitachi_rh850.h \
+    modules/checksum/checksum_ecu_mitsu_mh8104_4wd.h \
+    modules/checksum/checksum_ecu_mitsu_mh8104_4wd_core.h \
     modules/checksum/checksum_tcu_mitsu_mh8104_can.h \
     modules/checksum/checksum_tcu_subaru_denso_sh7054.h \
     modules/checksum/checksum_tcu_subaru_denso_sh7055.h \

@@ -43,6 +43,7 @@
 #include "modules/checksum/checksum_tcu_subaru_hitachi_m32r_can.h"
 #include "modules/checksum/checksum_tcu_subaru_hitachi_m32r_kline.h"
 #include "modules/checksum/checksum_tcu_mitsu_mh8104_can.h"
+#include "modules/checksum/checksum_ecu_mitsu_mh8104_4wd.h"
 
 #include <kernelmemorymodels.h>
 #include "rom_document_history.h"
